@@ -1,3 +1,4 @@
+# Optional paid deployment template. Do not apply without the account owner's approval.
 services:
   - type: web
     name: talent-market-scout
