@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: talent-market-scout
+    runtime: python
+    plan: 0.5c-512mb
+    numInstances: 1
+    buildCommand: pip install -r requirements-scout.txt
+    startCommand: uvicorn src.api.routes:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    disk:
+      name: scout-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: SCOUT_DATA_DIR
+        value: /var/data
+      - key: SCOUT_API_TOKEN
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+      - key: ADZUNA_COUNTRY
+        value: gb
+      - key: ADZUNA_CURRENCY
+        value: GBP
+      - key: SCOUT_ADZUNA_MINUTE_LIMIT
+        value: '4'
+      - key: SCOUT_ADZUNA_DAY_LIMIT
+        value: '20'
+      - key: SCOUT_ADZUNA_MONTH_LIMIT
+        value: '20'

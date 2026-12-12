@@ -1,0 +1,657 @@
+{
+  "summary": "The search found 48 relevant Data Analyst postings in London, 46 posted within 30 days. Pay disclosure was too limited for a reliable salary band; candidate supply was not measured.",
+  "insights": [
+    {
+      "finding": "46 postings were posted in the last 30 days.",
+      "confidence": "Medium",
+      "supporting_postings": 48,
+      "rationale": "Computed from 48 normalized postings."
+    },
+    {
+      "finding": "Top hiring employers: Data Idols, SR2 REC LTD, Universal Music, Arcas Technology Ltd, MW Eat.",
+      "confidence": "Medium",
+      "supporting_postings": 48,
+      "rationale": "Employer names were counted once per posting."
+    },
+    {
+      "finding": "0% of postings disclose usable pay.",
+      "confidence": "Medium",
+      "supporting_postings": 48,
+      "rationale": "0 of 48 ads had valid disclosed pay; predicted and missing salaries were excluded."
+    },
+    {
+      "finding": "No reliable disclosed salary median.",
+      "confidence": "Low",
+      "supporting_postings": 0,
+      "rationale": "Annualized midpoint of each valid salary range in one currency."
+    },
+    {
+      "finding": "Most requested skills: SQL.",
+      "confidence": "Low",
+      "supporting_postings": 1,
+      "rationale": "Each skill was counted at most once per posting; known aliases were merged."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "Insufficient disclosed salary data",
+    "top_skills": [
+      "SQL"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Demand proxy: 48 relevant ads were found; candidate supply was not measured."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_analysed": 48,
+    "assumptions": [
+      "Confidence thresholds: High at 50+ postings, Medium at 15–49, Low below 15.",
+      "No reliable disclosed salary data was available.",
+      "LLM posting analysis failed (OpenAIInvalidRequestError); deterministic extraction used."
+    ]
+  },
+  "metrics": {
+    "posting_count": 48,
+    "salary_currency": "GBP",
+    "recent_posting_count": 46,
+    "disclosed_salary_count": 0,
+    "disclosed_salary_share": 0.0,
+    "median_salary": null,
+    "middle_50_salary": null,
+    "top_employers": [
+      "Data Idols",
+      "SR2 REC LTD",
+      "Universal Music",
+      "Arcas Technology Ltd",
+      "MW Eat"
+    ],
+    "top_skills": [
+      [
+        "SQL",
+        1
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Data Analyst",
+      "company": "SR2 REC LTD",
+      "location": "St Paul's, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5969341798?utm_medium=api",
+      "posted_at": "2026-11-17",
+      "salary_min": 130000.0,
+      "salary_max": 156000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "SR2 REC LTD",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5968768358?utm_medium=api",
+      "posted_at": "2026-11-17",
+      "salary_min": 208000.0,
+      "salary_max": 221000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Universal Music",
+      "location": "Kings Cross, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5994408403?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=AC66B1491DDF7CA260ABABBB894DCD82E51B890A",
+      "posted_at": "2026-12-08",
+      "salary_min": 41900.78,
+      "salary_max": 41900.78,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Universal Music",
+      "location": "Kings Cross, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5994412675?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=D8B5759543E5781B8CC9925EF68FB84DFBD688F1",
+      "posted_at": "2026-12-08",
+      "salary_min": 45084.22,
+      "salary_max": 45084.22,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Technify Talent Limited",
+      "location": "Farringdon, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5993717370?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=D9019B208AD183F71EA46A756D43944182C75BCC",
+      "posted_at": "2026-12-07",
+      "salary_min": 104000.0,
+      "salary_max": 117000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Profectus Recruitment",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5999891191?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=425786561BDDEB0E6A90A45588FB7119CEAD72F2",
+      "posted_at": "2026-12-11",
+      "salary_min": 38000.0,
+      "salary_max": 45000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Harnham - Data & Analytics Recruitment",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5969430435?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=2E2CE1820E997F4EED189F335674F42D2FE63AE4",
+      "posted_at": "2026-11-17",
+      "salary_min": 40000.0,
+      "salary_max": 60000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Nomia",
+      "location": "Waterloo, South East London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5968619543?utm_medium=api",
+      "posted_at": "2026-11-17",
+      "salary_min": 35168.13,
+      "salary_max": 35168.13,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Arcas Technology Ltd",
+      "location": "Moorgate, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5997892610?utm_medium=api",
+      "posted_at": "2026-12-10",
+      "salary_min": 45000.0,
+      "salary_max": 50000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Arcas Technology Ltd",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5970392973?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=04F779DD140E81DE14F3D8ACCE6DE103B4C6C6DB",
+      "posted_at": "2026-11-18",
+      "salary_min": 45000.0,
+      "salary_max": 50000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "ISS UK",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5983278437?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=F2B7759409E41F3B34D2A7504DA50D459ADCA843",
+      "posted_at": "2026-11-30",
+      "salary_min": 38514.87,
+      "salary_max": 38514.87,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Trainline",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5992201469?utm_medium=api",
+      "posted_at": "2026-12-06",
+      "salary_min": 50000.0,
+      "salary_max": 60000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Motorway",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5999342513?utm_medium=api",
+      "posted_at": "2026-12-11",
+      "salary_min": 47096.25,
+      "salary_max": 47096.25,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst",
+      "company": "Atom Learning",
+      "location": "Fleet Street, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5981198717?utm_medium=api",
+      "posted_at": "2026-11-28",
+      "salary_min": 55088.41,
+      "salary_max": 55088.41,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data & AI Analyst",
+      "company": "Avanade",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5964588754?utm_medium=api",
+      "posted_at": "2026-11-13",
+      "salary_min": 54335.66,
+      "salary_max": 54335.66,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "Data Idols",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5981486190?utm_medium=api",
+      "posted_at": "2026-11-28",
+      "salary_min": 75000.0,
+      "salary_max": 85000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Staff Data Analyst",
+      "company": "Data Idols",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5990297004?utm_medium=api",
+      "posted_at": "2026-12-05",
+      "salary_min": 85000.0,
+      "salary_max": 105000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "MW Eat",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5970451089?utm_medium=api",
+      "posted_at": "2026-11-18",
+      "salary_min": 30000.0,
+      "salary_max": 35000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "Data Idols",
+      "location": "Farringdon, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5981031247?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=0CC01E562606241FFCFBC06C7E7528ED54917155",
+      "posted_at": "2026-11-27",
+      "salary_min": 75000.0,
+      "salary_max": 85000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Lead Data Analyst",
+      "company": "AWD online",
+      "location": "Croydon, London",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5986331388?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=4BBFC674C6CB263FAA3B579D000395595F5A51F5",
+      "posted_at": "2026-12-02",
+      "salary_min": 61447.0,
+      "salary_max": 61447.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Business Data Analyst",
+      "company": "Proactive Appointments",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5998041864?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=D4D6BB96FEDDD7DD33E9D6B507C69F0843149A0B",
+      "posted_at": "2026-12-10",
+      "salary_min": 70000.0,
+      "salary_max": 80000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Systems Data Analyst",
+      "company": "VIA MATCH LIMITED",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5970680896?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=F6BD765F6FE6DB8AACF9A1A34BDBF1674E6C4D17",
+      "posted_at": "2026-11-18",
+      "salary_min": 40000.0,
+      "salary_max": 80000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Staff Data Analyst",
+      "company": "Data Idols",
+      "location": "Farringdon, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5989753835?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=4DCE13E831E973F89F38A67703EDC78255D91D9C",
+      "posted_at": "2026-12-04",
+      "salary_min": 85000.0,
+      "salary_max": 105000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Lead Data Analyst",
+      "company": "AWD online",
+      "location": "Croydon, London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5973061892?utm_medium=api",
+      "posted_at": "2026-11-20",
+      "salary_min": 61447.0,
+      "salary_max": 61447.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "Royal College of Anaesthetists",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5998043809?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=CA18AA8A7553E666201981867416AC226BCFCE0A",
+      "posted_at": "2026-12-10",
+      "salary_min": 49316.0,
+      "salary_max": 49316.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "Flatiron Health",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5974914283?utm_medium=api",
+      "posted_at": "2026-11-22",
+      "salary_min": 54498.14,
+      "salary_max": 54498.14,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "MW Eat",
+      "location": "Hyde Park, West London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5971928653?utm_medium=api",
+      "posted_at": "2026-11-19",
+      "salary_min": 35000.0,
+      "salary_max": 35000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Broker Data Analyst",
+      "company": "Harrison Holgate",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5996339439?utm_medium=api",
+      "posted_at": "2026-12-09",
+      "salary_min": 70000.0,
+      "salary_max": 120000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "TXP Technology x People",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5983667295?utm_medium=api",
+      "posted_at": "2026-11-30",
+      "salary_min": 156000.0,
+      "salary_max": 156000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "TXP",
+      "location": "Farringdon, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5970687719?utm_medium=api",
+      "posted_at": "2026-11-18",
+      "salary_min": 0.0,
+      "salary_max": 156000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "None",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/6000423955?utm_medium=api",
+      "posted_at": "2026-12-12",
+      "salary_min": 40000.0,
+      "salary_max": 60000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst - Trust",
+      "company": "Trustpilot",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5987605629?utm_medium=api",
+      "posted_at": "2026-12-03",
+      "salary_min": 43862.38,
+      "salary_max": 43862.38,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "FCC Data Analyst",
+      "company": "Capgemini",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5973943507?utm_medium=api",
+      "posted_at": "2026-11-21",
+      "salary_min": 45794.72,
+      "salary_max": 45794.72,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "Eucalyptus",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5974915000?utm_medium=api",
+      "posted_at": "2026-11-22",
+      "salary_min": 58920.7,
+      "salary_max": 58920.7,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Data Analyst - Treasury",
+      "company": "Teya",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5995846716?utm_medium=api",
+      "posted_at": "2026-12-09",
+      "salary_min": 65850.88,
+      "salary_max": 65850.88,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "SheMed",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5962892955?utm_medium=api",
+      "posted_at": "2026-11-12",
+      "salary_min": 166400.0,
+      "salary_max": 166400.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Principal Data Analyst",
+      "company": "Experienced Consultants",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5962888230?utm_medium=api",
+      "posted_at": "2026-11-12",
+      "salary_min": 65559.32,
+      "salary_max": 65559.32,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Product Data Analyst",
+      "company": "Pixel Coding Limited",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5968349937?utm_medium=api",
+      "posted_at": "2026-11-17",
+      "salary_min": 56450.76,
+      "salary_max": 56450.76,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "CHEP",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5971454651?utm_medium=api",
+      "posted_at": "2026-11-19",
+      "salary_min": 58838.49,
+      "salary_max": 58838.49,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Product Data Analyst",
+      "company": "Team Creation",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5978563648?utm_medium=api",
+      "posted_at": "2026-11-25",
+      "salary_min": 47476.41,
+      "salary_max": 47476.41,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Lead Data Analyst",
+      "company": "YouLend",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5978559069?utm_medium=api",
+      "posted_at": "2026-11-25",
+      "salary_min": 64532.82,
+      "salary_max": 64532.82,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Lead Data Analyst",
+      "company": "Fussy",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5978560275?utm_medium=api",
+      "posted_at": "2026-11-25",
+      "salary_min": 84608.9,
+      "salary_max": 84608.9,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "IT Data Analyst",
+      "company": "Steamship Mutual",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5978563651?utm_medium=api",
+      "posted_at": "2026-11-25",
+      "salary_min": 51489.66,
+      "salary_max": 51489.66,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "Eucalyptus",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5978554072?utm_medium=api",
+      "posted_at": "2026-11-25",
+      "salary_min": 45649.65,
+      "salary_max": 45649.65,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Data Analyst",
+      "company": "Flatiron Health",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5978554101?utm_medium=api",
+      "posted_at": "2026-11-25",
+      "salary_min": 42844.31,
+      "salary_max": 42844.31,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Finance Data Analyst",
+      "company": "Oliver James Associates",
+      "location": "The City, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5973212314?utm_medium=api",
+      "posted_at": "2026-11-20",
+      "salary_min": 0.0,
+      "salary_max": 70000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Senior Marketing Data Analyst",
+      "company": "Square One Resources",
+      "location": "The City, Central London",
+      "url": "https://www.adzuna.co.uk/jobs/details/5978050525?utm_medium=api",
+      "posted_at": "2026-11-25",
+      "salary_min": 123500.0,
+      "salary_max": 133900.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Energy Data Analyst (Remote)",
+      "company": "Ember",
+      "location": "London, UK",
+      "url": "https://www.adzuna.co.uk/jobs/details/5977098488?utm_medium=api",
+      "posted_at": "2026-11-24",
+      "salary_min": 34924.0,
+      "salary_max": 51222.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    }
+  ],
+  "markdown": "## Summary\nThe search found 48 relevant Data Analyst postings in London, 46 posted within 30 days. Pay disclosure was too limited for a reliable salary band; candidate supply was not measured.\n\n## Insights\n- **Medium** (48 postings): 46 postings were posted in the last 30 days. — Computed from 48 normalized postings.\n- **Medium** (48 postings): Top hiring employers: Data Idols, SR2 REC LTD, Universal Music, Arcas Technology Ltd, MW Eat. — Employer names were counted once per posting.\n- **Medium** (48 postings): 0% of postings disclose usable pay. — 0 of 48 ads had valid disclosed pay; predicted and missing salaries were excluded.\n- **Low** (0 postings): No reliable disclosed salary median. — Annualized midpoint of each valid salary range in one currency.\n- **Low** (1 postings): Most requested skills: SQL. — Each skill was counted at most once per posting; known aliases were merged.\n\n## Recommendations\n- Suggested title: Data Analyst\n- Salary band: Insufficient disclosed salary data\n- Top skills: SQL\n\n## Hiring outlook\n**Competitive** — Demand proxy: 48 relevant ads were found; candidate supply was not measured.\n\n## Run notes\n- Postings analysed: 48\n- Clarification:\n- None\n- Assumptions: Confidence thresholds: High at 50+ postings, Medium at 15–49, Low below 15., No reliable disclosed salary data was available., LLM posting analysis failed (OpenAIInvalidRequestError); deterministic extraction used.\n\n## Posting sources\n- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5969341798?utm_medium=api) — SR2 REC LTD, St Paul's, Central London\n- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5968768358?utm_medium=api) — SR2 REC LTD, London, UK\n- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5994408403?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=AC66B1491DDF7CA260ABABBB894DCD82E51B890A) — Universal Music, Kings Cross, Central London\n- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5994412675?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=D8B5759543E5781B8CC9925EF68FB84DFBD688F1) — Universal Music, Kings Cross, Central London\n- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5993717370?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=D9019B208AD183F71EA46A756D43944182C75BCC) — Technify Talent Limited, Farringdon, Central London\n- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5999891191?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=425786561BDDEB0E6A90A45588FB7119CEAD72F2) — Profectus Recruitment, London, UK\n- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5969430435?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=2E2CE1820E997F4EED189F335674F42D2FE63AE4) — Harnham - Data & Analytics Recruitment, London, UK\n- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5968619543?utm_medium=api) — Nomia, Waterloo, South East London\n- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5997892610?utm_medium=api) — Arcas Technology Ltd, Moorgate, Central London\n- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5970392973?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=04F779DD140E81DE14F3D8ACCE6DE103B4C6C6DB) — Arcas Technology Ltd, London, UK\n- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5983278437?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=F2B7759409E41F3B34D2A7504DA50D459ADCA843) — ISS UK, London, UK\n- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5992201469?utm_medium=api) — Trainline, London, UK\n- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5999342513?utm_medium=api) — Motorway, London, UK\n- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5981198717?utm_medium=api) — Atom Learning, Fleet Street, Central London\n- [Data & AI Analyst](https://www.adzuna.co.uk/jobs/details/5964588754?utm_medium=api) — Avanade, London, UK\n- [Senior Data Analyst](https://www.adzuna.co.uk/jobs/details/5981486190?utm_medium=api) — Data Idols, London, UK\n- [Staff Data Analyst](https://www.adzuna.co.uk/jobs/details/5990297004?utm_medium=api) — Data Idols, London, UK\n- [Senior Data Analyst](https://www.adzuna.co.uk/jobs/details/5970451089?utm_medium=api) — MW Eat, London, UK\n- [Senior Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5981031247?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=0CC01E562606241FFCFBC06C7E7528ED54917155) — Data Idols, Farringdon, Central London\n- [Lead Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5986331388?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=4BBFC674C6CB263FAA3B579D000395595F5A51F5) — AWD online, Croydon, London\n\n28 more source records are in the JSON brief.\n"
+}

@@ -1,0 +1,8 @@
+protocols:
+  mcp:
+    enabled: true
+    servers_file: "src/tools/mcp_servers.json"
+    timeout_seconds: 30
+  a2a:
+    enabled: true
+    discovery_endpoint: "http://localhost:8000/.well-known/agent.json"

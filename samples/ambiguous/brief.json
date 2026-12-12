@@ -1,0 +1,247 @@
+{
+  "summary": "The search found 10 relevant software Engineer postings in Austin, 10 posted within 30 days. Pay disclosure was too limited for a reliable salary band; candidate supply was not measured.",
+  "insights": [
+    {
+      "finding": "10 postings were posted in the last 30 days.",
+      "confidence": "Low",
+      "supporting_postings": 10,
+      "rationale": "Computed from 10 normalized postings."
+    },
+    {
+      "finding": "Top hiring employers: IBM, Jobot, DataAnnotation, h2o.ai, webAI.",
+      "confidence": "Low",
+      "supporting_postings": 10,
+      "rationale": "Employer names were counted once per posting."
+    },
+    {
+      "finding": "0% of postings disclose usable pay.",
+      "confidence": "Low",
+      "supporting_postings": 10,
+      "rationale": "0 of 10 ads had valid disclosed pay; predicted and missing salaries were excluded."
+    },
+    {
+      "finding": "No reliable disclosed salary median.",
+      "confidence": "Low",
+      "supporting_postings": 0,
+      "rationale": "Annualized midpoint of each valid salary range in one currency."
+    },
+    {
+      "finding": "Most requested skills: AI, Full-Stack, TypeScript, AI-native, Algorithms.",
+      "confidence": "Low",
+      "supporting_postings": 4,
+      "rationale": "Each skill was counted at most once per posting; known aliases were merged."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "software Engineer",
+    "salary_band": "Insufficient disclosed salary data",
+    "top_skills": [
+      "AI",
+      "Full-Stack",
+      "TypeScript",
+      "AI-native",
+      "Algorithms"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Demand proxy: 10 relevant ads were found; candidate supply was not measured."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "Which specialty should we search for within 'Engineer'?",
+      "Which location or remote hiring region should we search?"
+    ],
+    "answers_given": [
+      "software",
+      "Austin"
+    ],
+    "postings_analysed": 10,
+    "assumptions": [
+      "Confidence thresholds: High at 50+ postings, Medium at 15–49, Low below 15.",
+      "Fewer postings than target remained after 1 search attempt(s).",
+      "No reliable disclosed salary data was available."
+    ]
+  },
+  "metrics": {
+    "posting_count": 10,
+    "salary_currency": "USD",
+    "recent_posting_count": 10,
+    "disclosed_salary_count": 0,
+    "disclosed_salary_share": 0.0,
+    "median_salary": null,
+    "middle_50_salary": null,
+    "top_employers": [
+      "IBM",
+      "Jobot",
+      "DataAnnotation",
+      "h2o.ai",
+      "webAI"
+    ],
+    "top_skills": [
+      [
+        "AI",
+        4
+      ],
+      [
+        "Full-Stack",
+        3
+      ],
+      [
+        "TypeScript",
+        2
+      ],
+      [
+        "AI-native",
+        1
+      ],
+      [
+        "Algorithms",
+        1
+      ],
+      [
+        "Data Structure",
+        1
+      ],
+      [
+        "Infrastructure",
+        1
+      ],
+      [
+        "Predictive AI",
+        1
+      ],
+      [
+        "Python",
+        1
+      ],
+      [
+        "Secure Compute",
+        1
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/land/ad/5996272974?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+      "posted_at": "2026-12-09",
+      "salary_min": 161000.0,
+      "salary_max": 299000.0,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/land/ad/5996272946?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+      "posted_at": "2026-12-09",
+      "salary_min": 131000.0,
+      "salary_max": 245000.0,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/land/ad/5975947797?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB",
+      "posted_at": "2026-11-23",
+      "salary_min": 120000.0,
+      "salary_max": 150000.0,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Principal Software Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/land/ad/5994422570?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=63B44792F286656440A774E891C2791392ECF23C",
+      "posted_at": "2026-12-08",
+      "salary_min": 175000.0,
+      "salary_max": 225000.0,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Software Engineer (part-time work from home) - AI Trainer",
+      "company": "DataAnnotation",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/land/ad/5993738720?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=25AEBC1CB77F9AD1AB84A5E55FFD366F4658AA9E",
+      "posted_at": "2026-12-07",
+      "salary_min": 83101.97,
+      "salary_max": 83101.97,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Software Engineer",
+      "company": "h2o.ai",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/details/5964988857?utm_medium=api",
+      "posted_at": "2026-11-13",
+      "salary_min": 238504.17,
+      "salary_max": 238504.17,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Software Engineer",
+      "company": "webAI",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/land/ad/5980531765?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=41BE5AE8429D2FADFF5FFF3B0A20B4A2B2F328F9",
+      "posted_at": "2026-11-27",
+      "salary_min": 108518.82,
+      "salary_max": 108518.82,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Sustainment",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/details/5966895741?utm_medium=api",
+      "posted_at": "2026-11-15",
+      "salary_min": 169724.88,
+      "salary_max": 169724.88,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Legible Policy",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/details/5968756436?utm_medium=api",
+      "posted_at": "2026-11-17",
+      "salary_min": 125000.0,
+      "salary_max": 175000.0,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Wert Group",
+      "location": "Austin, Travis County",
+      "url": "https://www.adzuna.com/details/5992379691?utm_medium=api",
+      "posted_at": "2026-12-06",
+      "salary_min": 122989.39,
+      "salary_max": 122989.39,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_predicted": true
+    }
+  ],
+  "markdown": "## Summary\nThe search found 10 relevant software Engineer postings in Austin, 10 posted within 30 days. Pay disclosure was too limited for a reliable salary band; candidate supply was not measured.\n\n## Insights\n- **Low** (10 postings): 10 postings were posted in the last 30 days. — Computed from 10 normalized postings.\n- **Low** (10 postings): Top hiring employers: IBM, Jobot, DataAnnotation, h2o.ai, webAI. — Employer names were counted once per posting.\n- **Low** (10 postings): 0% of postings disclose usable pay. — 0 of 10 ads had valid disclosed pay; predicted and missing salaries were excluded.\n- **Low** (0 postings): No reliable disclosed salary median. — Annualized midpoint of each valid salary range in one currency.\n- **Low** (4 postings): Most requested skills: AI, Full-Stack, TypeScript, AI-native, Algorithms. — Each skill was counted at most once per posting; known aliases were merged.\n\n## Recommendations\n- Suggested title: software Engineer\n- Salary band: Insufficient disclosed salary data\n- Top skills: AI, Full-Stack, TypeScript, AI-native, Algorithms\n\n## Hiring outlook\n**Competitive** — Demand proxy: 10 relevant ads were found; candidate supply was not measured.\n\n## Run notes\n- Postings analysed: 10\n- Clarification:\n- Q: Which specialty should we search for within 'Engineer'? A: software\n- Q: Which location or remote hiring region should we search? A: Austin\n- Assumptions: Confidence thresholds: High at 50+ postings, Medium at 15–49, Low below 15., Fewer postings than target remained after 1 search attempt(s)., No reliable disclosed salary data was available.\n\n## Posting sources\n- [Confluent - Staff Software Engineer - Infrastructure](https://www.adzuna.com/land/ad/5996272974?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3) — IBM, Austin, Travis County\n- [Confluent Senior Software Engineer II, Secure Compute](https://www.adzuna.com/land/ad/5996272946?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=94B383DE8325A9C39CCF333A8B7EE119C0489865) — IBM, Austin, Travis County\n- [Software Engineer](https://www.adzuna.com/land/ad/5975947797?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB) — Jobot, Austin, Travis County\n- [Principal Software Engineer](https://www.adzuna.com/land/ad/5994422570?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=63B44792F286656440A774E891C2791392ECF23C) — Jobot, Austin, Travis County\n- [Software Engineer (part-time work from home) - AI Trainer](https://www.adzuna.com/land/ad/5993738720?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=25AEBC1CB77F9AD1AB84A5E55FFD366F4658AA9E) — DataAnnotation, Austin, Travis County\n- [Software Engineer](https://www.adzuna.com/details/5964988857?utm_medium=api) — h2o.ai, Austin, Travis County\n- [Software Engineer](https://www.adzuna.com/land/ad/5980531765?se=bn_MDGP28RGj6o5JssM-ew&utm_medium=api&v=41BE5AE8429D2FADFF5FFF3B0A20B4A2B2F328F9) — webAI, Austin, Travis County\n- [Software Engineer](https://www.adzuna.com/details/5966895741?utm_medium=api) — Sustainment, Austin, Travis County\n- [Software Engineer](https://www.adzuna.com/details/5968756436?utm_medium=api) — Legible Policy, Austin, Travis County\n- [Software Engineer](https://www.adzuna.com/details/5992379691?utm_medium=api) — Wert Group, Austin, Travis County\n"
+}

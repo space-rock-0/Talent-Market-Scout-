@@ -1,0 +1,13 @@
+{
+  "request": {
+    "role": "Data Analyst",
+    "location": "London",
+    "seniority": null,
+    "work_mode": null,
+    "currency": "GBP"
+  },
+  "questions": [],
+  "answers": [],
+  "source": "Adzuna (or Arbeitnow if Adzuna credentials are absent)",
+  "postings_analyzed": 48
+}

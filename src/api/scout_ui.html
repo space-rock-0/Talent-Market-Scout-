@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Talent Market Scout</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#e9eff7;background:#111827}body{margin:0 auto;max-width:860px;padding:2rem 1rem}h1{font-size:2rem}p{line-height:1.5;color:#b7c7d9}.card{background:#1d2939;border:1px solid #33465d;border-radius:14px;padding:1.4rem;margin:1rem 0}label{display:block;margin:.9rem 0 .3rem;font-size:1rem}input,select,textarea{box-sizing:border-box;width:100%;padding:.7rem;font:inherit;border:1px solid #59708b;border-radius:8px;background:#0c1522;color:#fff}button{margin-top:1rem;padding:.75rem 1.2rem;border:0;border-radius:8px;background:#57d3bd;color:#07191b;font-weight:700;cursor:pointer}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1522;padding:1rem;border-radius:8px}a{color:#76e8dc}.hidden{display:none}
+  </style>
+</head>
+<body>
+  <h1>Talent Market Scout</h1>
+  <p>Enter a hiring request. The scout may ask for clarification or approval before creating a market brief.</p>
+  <form id="start" class="card">
+    <label for="role">Role</label><input id="role" required placeholder="Data Analyst">
+    <label for="location">Location</label><input id="location" required placeholder="London">
+    <label for="seniority">Seniority (optional)</label><input id="seniority" placeholder="Senior">
+    <label for="mode">Work mode</label><select id="mode"><option value="">Any</option><option>remote</option><option>hybrid</option><option>on-site</option></select>
+    <label for="currency">Currency</label><input id="currency" maxlength="3" placeholder="GBP">
+    <label for="token">Access token (if configured)</label><input id="token" type="password" autocomplete="off">
+    <label><input id="live" type="checkbox" style="width:auto" required> Use live jobs source (required for this form; spends an API hit)</label>
+    <label><input id="approve" type="checkbox" style="width:auto"> Review search plan</label>
+    <button type="submit">Run scout</button>
+  </form>
+  <section id="progress" class="card hidden" aria-live="polite"></section>
+  <section id="result" class="card hidden"></section>
+  <script>
+    const start=document.querySelector('#start'),progress=document.querySelector('#progress'),result=document.querySelector('#result');
+    let threadId='';
+    let userId=localStorage.getItem('scout-user-id');
+    if(!userId){userId=crypto.randomUUID();localStorage.setItem('scout-user-id',userId)}
+    function show(el){el.classList.remove('hidden')}
+    function error(message){progress.textContent=message;show(progress)}
+    async function post(url,body){const headers={'Content-Type':'application/json'};const token=document.querySelector('#token').value;if(token)headers['X-Scout-Token']=token;const response=await fetch(url,{method:'POST',headers,body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw Error(data.detail||`Request failed (${response.status})`);return data}
+    function render(data){
+      threadId=data.thread_id||threadId;progress.replaceChildren();show(progress);result.classList.add('hidden');
+      if(data.status==='needs_clarification'){
+        const form=document.createElement('form');const inputs=[];
+        data.questions.forEach((question,index)=>{const label=document.createElement('label');label.textContent=question;const input=document.createElement('input');input.required=true;input.setAttribute('aria-label',question);form.append(label,input);inputs.push(input)});
+        const button=document.createElement('button');button.textContent='Continue';form.append(button);
+        form.onsubmit=async event=>{event.preventDefault();button.disabled=true;try{render(await post(`/scout/run/${encodeURIComponent(threadId)}/resume`,{answers:inputs.map(input=>input.value)}))}catch(e){error(e.message)}finally{button.disabled=false}};
+        progress.append(form);return;
+      }
+      if(data.status==='plan_approval'){
+        const form=document.createElement('form');const heading=document.createElement('h2');heading.textContent='Review search plan';
+        const summary=document.createElement('pre');summary.textContent=JSON.stringify(data.plan,null,2);
+        const label=document.createElement('label');label.textContent='Edit location (optional)';const input=document.createElement('input');input.value=data.plan.location;
+        const button=document.createElement('button');button.textContent='Approve and continue';form.append(heading,summary,label,input,button);
+        form.onsubmit=async event=>{event.preventDefault();button.disabled=true;try{render(await post(`/scout/run/${encodeURIComponent(threadId)}/resume`,{approve:true,plan_updates:{location:input.value}}))}catch(e){error(e.message)}finally{button.disabled=false}};
+        progress.append(form);return;
+      }
+      progress.textContent=data.status==='cancelled'?'Run cancelled.':'Brief ready.';
+      if(data.brief){show(result);const title=document.createElement('h2');title.textContent='Market brief';const body=document.createElement('pre');body.textContent=data.brief.markdown;const link=document.createElement('a');link.textContent='Download JSON';link.download='brief.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(data.brief,null,2)],{type:'application/json'}));const md=document.createElement('a');md.textContent='Download Markdown';md.download='brief.md';md.style.marginLeft='1rem';md.href=URL.createObjectURL(new Blob([data.brief.markdown],{type:'text/markdown'}));result.replaceChildren(title,body,link,md)}
+    }
+    start.onsubmit=async event=>{event.preventDefault();const button=start.querySelector('button');button.disabled=true;threadId=crypto.randomUUID();progress.textContent='Running scout…';show(progress);try{render(await post('/scout/run',{thread_id:threadId,user_id:userId,role:document.querySelector('#role').value,location:document.querySelector('#location').value,seniority:document.querySelector('#seniority').value||null,work_mode:document.querySelector('#mode').value||null,currency:document.querySelector('#currency').value.toUpperCase()||null,live_source:document.querySelector('#live').checked,approve_plan:document.querySelector('#approve').checked}))}catch(e){error(e.message)}finally{button.disabled=false}};
+  </script>
+</body>
+</html>

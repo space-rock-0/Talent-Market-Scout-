@@ -1,0 +1,11 @@
+tools:
+  enabled:
+    - "web_search"
+    - "sql_query"
+    - "calculator"
+    - "weather"
+    - "summarize"
+    - "job_postings"
+  sql_query:
+    read_only: true
+    max_rows: 100

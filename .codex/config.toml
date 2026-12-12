@@ -1,0 +1,7 @@
+# Project-level Codex config. Verify keys against your installed Codex version.
+# model = "..."                      # set your preferred model here
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false

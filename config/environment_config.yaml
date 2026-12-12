@@ -1,0 +1,5 @@
+environment:
+  type: "simulation"
+  max_steps: 50
+  seed: 42
+  sandbox_network: false

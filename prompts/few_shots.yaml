@@ -1,0 +1,9 @@
+planning_examples:
+  - goal: "Find Q3 revenue and email summary to finance"
+    steps:
+      - step_id: 1
+        action: "sql_query"
+        description: "Query Q3 revenue from read-only analytics DB"
+      - step_id: 2
+        action: "human_approval"
+        description: "Request approval before sending external email"

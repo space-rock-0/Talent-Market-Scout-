@@ -1,0 +1,19 @@
+{
+  "request": {
+    "role": "Engineer",
+    "location": "Texas",
+    "seniority": null,
+    "work_mode": null,
+    "currency": "USD"
+  },
+  "questions": [
+    "Which specialty should we search for within 'Engineer'?",
+    "Which location or remote hiring region should we search?"
+  ],
+  "answers": [
+    "software",
+    "Austin"
+  ],
+  "source": "Adzuna (or Arbeitnow if Adzuna credentials are absent)",
+  "postings_analyzed": 10
+}

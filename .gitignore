@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.pytest-tmp*/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments / secrets
+.venv/
+.uv-cache/
+.uv-python/
+venv/
+.env
+.env.*
+!.env.example
+
+# Runtime data
+/siddu_docs/
+/data/checkpoints.sqlite*
+/data/preferences.sqlite*
+/data/adzuna_quota.sqlite*
+/data/user_prefs.json
+/data/runs/
+/test-artifacts/
+/scout-preview.png
+data/logs/*
+!data/logs/.gitkeep
+data/vector_store/
+*.sqlite3
+*.db
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Codex local state (keep the committed config, ignore local overrides)
+.codex/config.local.toml

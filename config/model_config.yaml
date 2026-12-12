@@ -1,0 +1,11 @@
+llm:
+  provider: "openai"
+  primary_model: "gpt-4o"
+  fallback_model: "claude-3-5-sonnet-20241022"
+  temperature: 0.2
+  max_tokens: 4096
+
+embeddings:
+  provider: "openai"
+  model: "text-embedding-3-small"
+  dimensions: 1536

@@ -1,0 +1,14 @@
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks", ".uv-cache", ".uv-python"]
+
+[lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"observability/latency.py" = ["F401"]
+
+# Baseline is intentionally light so existing code passes unchanged.
+# Tighten later by adding "I" (import order), "B" (bugbear), "UP" (pyupgrade) and running `make format`.

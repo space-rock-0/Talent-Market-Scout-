@@ -1,0 +1,7 @@
+default_agent:
+  name: "UnifiedOrchestratorAgent"
+  max_iterations: 10
+  temperature: 0.2
+  enable_critic: true
+  enable_hitl: true
+  memory_mode: "hybrid"

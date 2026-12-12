@@ -1,0 +1,14 @@
+policies:
+  max_spend_per_run_usd: 0.50
+  max_tool_calls_per_turn: 8
+  require_human_approval_for:
+    - "send_email"
+    - "write_database"
+    - "execute_payment"
+  allowed_tools:
+    - "web_search"
+    - "sql_query"
+    - "calculator"
+    - "weather"
+    - "summarize"
+    - "job_postings"
