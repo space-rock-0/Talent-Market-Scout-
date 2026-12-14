@@ -1,47 +1,47 @@
 ## Summary
-The search found 48 relevant Data Analyst postings in London, 46 posted within 30 days. Pay disclosure was too limited for a reliable salary band; candidate supply was not measured.
+The search found 51 relevant postings for Data Analyst in Bangalore, 51 posted within the final 30-day window. Median disclosed pay was INR 1,525,000 per year. Candidate supply was not measured.
 
 ## Insights
-- **Medium** (48 postings): 46 postings were posted in the last 30 days. — Computed from 48 normalized postings.
-- **Medium** (48 postings): Top hiring employers: Data Idols, SR2 REC LTD, Universal Music, Arcas Technology Ltd, MW Eat. — Employer names were counted once per posting.
-- **Medium** (48 postings): 0% of postings disclose usable pay. — 0 of 48 ads had valid disclosed pay; predicted and missing salaries were excluded.
-- **Low** (0 postings): No reliable disclosed salary median. — Annualized midpoint of each valid salary range in one currency.
-- **Low** (1 postings): Most requested skills: SQL. — Each skill was counted at most once per posting; known aliases were merged.
+- **High** (51 postings): 51 postings were posted in the final 30-day window. — 51 of 51 postings had usable dates.
+- **High** (51 postings): Top hiring employers: Eurofins GSC IT DC (3), Smiths Detection (2), Target (2), Cisco (2), Euromonitor (2). — Employer names were counted once per posting.
+- **Low** (4 postings): 8% of postings include pay figures; 8% have comparable ranges. — 4 of 51 ads had pay figures; 4 had valid comparable ranges. Predicted and missing salaries were excluded.
+- **Low** (4 postings): Median disclosed pay: INR 1,525,000 per year. — Annualized midpoint of each valid salary range in one currency.
+- **Low** (4 postings): Most requested skills: SQL (4), Data visualization (2), Power BI (2), Python (2), Azure (1). — Counts are unique postings per skill. Support and confidence refer to the leading skill.
 
 ## Recommendations
 - Suggested title: Data Analyst
-- Salary band: Insufficient disclosed salary data
-- Top skills: SQL
+- Salary band: INR 1,237,500–1,687,500 per year (provisional: 4 disclosed ads)
+- Top skills: No recurring skills identified
 
 ## Hiring outlook
-**Competitive** — Demand proxy: 48 relevant ads were found; candidate supply was not measured.
+**Competitive** — Demand proxy: 51 recent ads among 51 postings and 45 identified employers; candidate supply and time to hire were not measured.
 
 ## Run notes
-- Postings analysed: 48
+- Postings analysed: 51
 - Clarification:
 - None
-- Assumptions: Confidence thresholds: High at 50+ postings, Medium at 15–49, Low below 15., No reliable disclosed salary data was available., LLM posting analysis failed (OpenAIInvalidRequestError); deterministic extraction used.
+- Assumptions: Confidence describes each insight's evidence: High requires 50 supporting ads and at least 75% coverage; Medium requires 15 supporting ads and at least 30% coverage; otherwise the insight is Low. Sparse fields limit generalization., Pay statistics use range midpoints in one currency, annualized at 2,080 hours or 12 months per year., Recommended skills require at least 6 supporting postings (minimum three and approximately 10% of this sample)., The search plan was drafted by the LLM and validated against bounded plan constraints., No skill met the minimum evidence threshold for a job-description recommendation., Market analysis used 2 parallel batch(es); demand and compensation figures were calculated from normalized postings, while the LLM reviewed skills and qualitative notes., LLM posting analysis failed (OpenAIRateLimitError); deterministic extraction used., LLM structured output failed twice (OpenAIRateLimitError); deterministic brief used.
 
 ## Posting sources
-- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5969341798?utm_medium=api) — SR2 REC LTD, St Paul's, Central London
-- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5968768358?utm_medium=api) — SR2 REC LTD, London, UK
-- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5994408403?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=AC66B1491DDF7CA260ABABBB894DCD82E51B890A) — Universal Music, Kings Cross, Central London
-- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5994412675?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=D8B5759543E5781B8CC9925EF68FB84DFBD688F1) — Universal Music, Kings Cross, Central London
-- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5993717370?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=D9019B208AD183F71EA46A756D43944182C75BCC) — Technify Talent Limited, Farringdon, Central London
-- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5999891191?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=425786561BDDEB0E6A90A45588FB7119CEAD72F2) — Profectus Recruitment, London, UK
-- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5969430435?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=2E2CE1820E997F4EED189F335674F42D2FE63AE4) — Harnham - Data & Analytics Recruitment, London, UK
-- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5968619543?utm_medium=api) — Nomia, Waterloo, South East London
-- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5997892610?utm_medium=api) — Arcas Technology Ltd, Moorgate, Central London
-- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5970392973?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=04F779DD140E81DE14F3D8ACCE6DE103B4C6C6DB) — Arcas Technology Ltd, London, UK
-- [Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5983278437?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=F2B7759409E41F3B34D2A7504DA50D459ADCA843) — ISS UK, London, UK
-- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5992201469?utm_medium=api) — Trainline, London, UK
-- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5999342513?utm_medium=api) — Motorway, London, UK
-- [Data Analyst](https://www.adzuna.co.uk/jobs/details/5981198717?utm_medium=api) — Atom Learning, Fleet Street, Central London
-- [Data & AI Analyst](https://www.adzuna.co.uk/jobs/details/5964588754?utm_medium=api) — Avanade, London, UK
-- [Senior Data Analyst](https://www.adzuna.co.uk/jobs/details/5981486190?utm_medium=api) — Data Idols, London, UK
-- [Staff Data Analyst](https://www.adzuna.co.uk/jobs/details/5990297004?utm_medium=api) — Data Idols, London, UK
-- [Senior Data Analyst](https://www.adzuna.co.uk/jobs/details/5970451089?utm_medium=api) — MW Eat, London, UK
-- [Senior Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5981031247?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=0CC01E562606241FFCFBC06C7E7528ED54917155) — Data Idols, Farringdon, Central London
-- [Lead Data Analyst](https://www.adzuna.co.uk/jobs/land/ad/5986331388?se=8GFhVGP28RGZn_q2ECjUWg&utm_medium=api&v=4BBFC674C6CB263FAA3B579D000395595F5A51F5) — AWD online, Croydon, London
+- [Data Analyst](https://www.adzuna.in/details/5983734064?utm_medium=api) — Smiths Detection, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5969568911?utm_medium=api) — Eurofins GSC IT DC, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5989783492?utm_medium=api) — India’s first online school, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5987239980?utm_medium=api) — ascendion, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5972370915?utm_medium=api) — Gururo, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5982300432?utm_medium=api) — IBM, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/6000805227?utm_medium=api) — Kyndryl, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/6002220974?utm_medium=api) — Target, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/6001461608?utm_medium=api) — Cisco, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/6002218969?utm_medium=api) — Cisco, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5972408749?utm_medium=api) — Aditi Tech Consulting Private Limited, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5979238099?utm_medium=api) — Zimmer Biomet, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/5995666089?utm_medium=api) — Danaher Corporation, Bangalore, Karnataka, IN
+- [Data Analyst](https://www.adzuna.in/details/6000804540?utm_medium=api) — Insight Global, Bangalore, Karnataka, IN
+- [Senior Data Analyst](https://www.adzuna.in/details/5996767200?utm_medium=api) — Smiths Detection, Bangalore, Karnataka, IN
+- [Sr. Data Analyst](https://www.adzuna.in/details/5987233012?utm_medium=api) — Time Hack Consulting, Bangalore, Karnataka, IN
+- [Senior Data Analyst](https://www.adzuna.in/details/5988869393?utm_medium=api) — Eurofins GSC IT DC, Bangalore, Karnataka, IN
+- [Data Analyst II](https://www.adzuna.in/details/5996252513?utm_medium=api) — MiQ, Bangalore, Karnataka, IN
+- [Senior Data Analyst](https://www.adzuna.in/details/5997996462?utm_medium=api) — Scripbox, Richmond Town, Bangalore, IN
+- [Data Analyst- Finance](https://www.adzuna.in/details/5991319463?utm_medium=api) — Paytm, Bangalore, Karnataka, IN
 
-28 more source records are in the JSON brief.
+31 more source records are in the JSON brief.

@@ -6,6 +6,7 @@ tools:
     - "weather"
     - "summarize"
     - "job_postings"
+    - "public_job_sources"
   sql_query:
     read_only: true
     max_rows: 100

@@ -1,13 +1,42 @@
 {
   "request": {
     "role": "Data Analyst",
-    "location": "London",
+    "location": "Bangalore",
     "seniority": null,
     "work_mode": null,
-    "currency": "GBP"
+    "currency": "INR"
   },
   "questions": [],
   "answers": [],
-  "source": "Adzuna (or Arbeitnow if Adzuna credentials are absent)",
-  "postings_analyzed": 48
+  "source": [
+    "adzuna",
+    "greenhouse"
+  ],
+  "plan": {
+    "request": {
+      "role": "Data Analyst",
+      "location": "Bangalore",
+      "seniority": null,
+      "work_mode": null,
+      "currency": "INR"
+    },
+    "titles": [
+      "Data Analyst",
+      "Business Analyst",
+      "Data Analyst (Analytics)",
+      "Data Analyst \u2013 Business Intelligence",
+      "Data Analyst \u2013 Data Science"
+    ],
+    "location": "Bangalore",
+    "locations": [
+      "Bangalore",
+      "Bengaluru",
+      "Bangalore, India",
+      "Bengaluru, India"
+    ],
+    "lookback_days": 30,
+    "target_postings": 30
+  },
+  "search_attempts": 1,
+  "postings_analyzed": 51
 }

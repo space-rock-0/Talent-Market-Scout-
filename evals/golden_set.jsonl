@@ -3,4 +3,5 @@
 {"id": "eval-003", "query": "Calculate 10 / 2", "expected_tool": "calculator", "expected_answer": "5.0"}
 {"id": "eval-004", "query": "Weather in Pune", "expected_tool": "weather", "expected_answer": "Pune"}
 {"id": "eval-005", "query": "Summarize this short report", "expected_tool": "summarize", "expected_answer": "this short report"}
+{"id": "eval-006", "query": "Validate public job source routing", "expected_tool": "public_job_sources", "expected_answer": "[]"}
 {"id": "eval-006", "query": "Normalize supplied job postings", "expected_tool": "job_postings", "expected_answer": "deduplicated postings"}

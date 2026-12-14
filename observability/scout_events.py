@@ -16,7 +16,8 @@ def set_trace_id(trace_id: str) -> None:
 
 
 def record_event(name: str, **fields: Any) -> None:
-    allowed = {"attempt", "batch", "postings", "status", "reason"}
+    allowed = {"attempt", "batch", "postings", "status", "reason", "tool",
+               "duration_ms", "input_tokens", "output_tokens", "retry", "score"}
     event = {"at": datetime.now(timezone.utc).isoformat(),
              "trace_id": _trace_id.get(), "event": name}
     event.update({key: value for key, value in fields.items() if key in allowed})

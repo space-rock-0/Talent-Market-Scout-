@@ -4,9 +4,9 @@ from uuid import uuid4
 
 
 class ChatRequest(BaseModel):
-    query: str = Field(..., min_length=1, description="User prompt or objective")
-    session_id: str = Field(default="default-session")
-    mode: str = Field(default="autonomous")
+    query: str = Field(..., min_length=1, max_length=8000, description="User prompt or objective")
+    session_id: str = Field(default="default-session", min_length=1, max_length=100, pattern=r"^[A-Za-z0-9_-]+$")
+    mode: str = Field(default="autonomous", min_length=1, max_length=32, pattern=r"^[A-Za-z0-9_-]+$")
 
 
 class ChatResponse(BaseModel):
@@ -23,7 +23,7 @@ class ScoutRunRequest(BaseModel):
     currency: str | None = Field(default=None, pattern="^[A-Z]{3}$")
     postings: list[dict[str, Any]] = Field(default_factory=list, max_length=500)
     live_source: bool = False
-    live_max_searches: int = Field(default=1, ge=1, le=3)
+    live_max_searches: int = Field(default=3, ge=1, le=3)
     approve_plan: bool = False
     thread_id: str = Field(default_factory=lambda: str(uuid4()), min_length=1, max_length=100)
     user_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,64}$")

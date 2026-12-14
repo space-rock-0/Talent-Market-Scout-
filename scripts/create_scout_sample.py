@@ -16,7 +16,7 @@ async def create_sample(case: str) -> None:
     graph = build_scout_graph()
     config = {"configurable": {"thread_id": f"sample-{case}-{uuid4()}"}}
     if case == "clear":
-        request = HiringRequest(role="Data Analyst", location="London", currency="GBP")
+        request = HiringRequest(role="Data Analyst", location="Bangalore", currency="INR")
         answers = []
     else:
         request = HiringRequest(role="Engineer", location="Texas", currency="USD")
@@ -24,13 +24,15 @@ async def create_sample(case: str) -> None:
     state = await graph.ainvoke({
         "request": request,
         "live_source": True,
-        "live_max_searches": 1,
+        "live_max_searches": 1 if case == "clear" else 3,
     }, config=config)
     questions = []
     if "__interrupt__" in state:
         questions = state["__interrupt__"][0].value["questions"]
         state = await graph.ainvoke(Command(resume={"answers": answers}), config=config)
     brief = state["brief"]
+    if not brief.sources:
+        raise RuntimeError(f"{case} sample had no verified postings; existing sample files were preserved")
     folder = Path("samples") / case
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "brief.json").write_text(brief.model_dump_json(indent=2), encoding="utf-8")
@@ -39,7 +41,9 @@ async def create_sample(case: str) -> None:
         "request": request.model_dump(mode="json"),
         "questions": questions,
         "answers": answers,
-        "source": "Adzuna (or Arbeitnow if Adzuna credentials are absent)",
+        "source": sorted({source.source or "unknown" for source in brief.sources}),
+        "plan": state["plan"].model_dump(mode="json"),
+        "search_attempts": state.get("search_attempt", 0) + 1,
         "postings_analyzed": brief.run_notes.postings_analysed,
     }, indent=2), encoding="utf-8")
     print(f"{case}: {brief.run_notes.postings_analysed} postings; wrote {folder}")

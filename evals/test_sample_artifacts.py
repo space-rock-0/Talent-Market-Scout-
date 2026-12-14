@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from src.core.scout_state import MarketBrief
+from src.core.analytics import calculate_market_metrics
 
 
 def test_two_live_samples_have_sources_and_matching_notes():
@@ -20,5 +21,16 @@ def test_two_live_samples_have_sources_and_matching_notes():
         assert markdown == brief.markdown
         assert transcript["questions"] == brief.run_notes.questions_asked
         assert transcript["answers"] == brief.run_notes.answers_given
+        computed = calculate_market_metrics(
+            [source.model_dump(mode="json") for source in brief.sources],
+            brief.metrics["salary_currency"],
+            recent_days=transcript["plan"]["lookback_days"],
+        )
+        for field in ("posting_count", "recent_posting_count", "top_employer_counts",
+                      "disclosed_salary_count", "median_salary", "middle_50_salary"):
+            assert brief.metrics[field] == computed[field], (case, field)
+        assert transcript["search_attempts"] <= 3
+        assert len(brief.summary.split(". ")) in (2, 3)
     assert not json.loads((root / "clear" / "transcript.json").read_text(encoding="utf-8"))["questions"]
     assert len(json.loads((root / "ambiguous" / "transcript.json").read_text(encoding="utf-8"))["questions"]) == 2
+    assert json.loads((root / "clear" / "transcript.json").read_text(encoding="utf-8"))["request"]["location"] == "Bangalore"

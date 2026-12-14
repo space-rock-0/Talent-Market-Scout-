@@ -1,5 +1,6 @@
 import argparse
 import asyncio
+import os
 import uvicorn
 from src.agents.autonomous_agent import AutonomousAgent
 from src.utils.logger import setup_logger
@@ -20,8 +21,13 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.mode == "api":
-        logger.info("Starting FastAPI server on 0.0.0.0:8000")
-        uvicorn.run("src.api.routes:app", host="0.0.0.0", port=8000, reload=True)
+        logger.info("Starting FastAPI server")
+        uvicorn.run(
+            "src.api.routes:app",
+            host=os.getenv("API_HOST", "127.0.0.1"),
+            port=int(os.getenv("API_PORT", "8000")),
+            reload=os.getenv("UVICORN_RELOAD", "false").casefold() == "true",
+        )
     else:
         asyncio.run(run_cli(args.query))
 

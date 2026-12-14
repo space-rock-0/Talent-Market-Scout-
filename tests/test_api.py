@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
 from src.api.routes import app
+from src.api.routes import _safe_brief
+from src.core.scout_state import MarketBrief, Recommendations, HiringOutlook, RunNotes
 
 client = TestClient(app)
 
@@ -14,6 +16,42 @@ def test_scout_web_form_is_served():
     response = client.get("/scout")
     assert response.status_code == 200
     assert "Talent Market Scout" in response.text
+    assert "renderBrief" in response.text
+    assert "brief-summary" in response.text
+    assert "Questions asked and answers given" in response.text
+    assert "Confidence tags" in response.text
+    assert "brief.run_notes?.postings_analysed" in response.text
+    assert "process-steps" in response.text
+    assert "/tools" in response.text
+
+
+def test_connected_tools_page_and_status_are_safe(monkeypatch):
+    monkeypatch.setenv("ADZUNA_APP_ID", "demo")
+    monkeypatch.setenv("ADZUNA_APP_KEY", "demo")
+    page = client.get("/tools")
+    assert page.status_code == 200
+    assert "Connected tools" in page.text
+    status = client.get("/tools/status")
+    assert status.status_code == 200
+    data = status.json()
+    assert data["parallel_retrieval"] is True
+    assert any(item["name"] == "Adzuna" and item["status"] == "connected" for item in data["tools"])
+    assert all("demo" not in str(item) for item in data["tools"])
+
+
+def test_brief_redaction_keeps_numeric_json_valid():
+    brief = MarketBrief(summary="Contact test@example.com for details.", insights=[],
+        recommendations=Recommendations(suggested_title="Analyst", salary_band="GBP 1-2", top_skills=[]),
+        hiring_outlook=HiringOutlook(label="Competitive", reason="Supply is unknown."),
+        run_notes=RunNotes(), metrics={"posting_count": 123456789012345, "median_salary": 1234567890.25})
+    safe = _safe_brief(brief)
+    assert safe.metrics["posting_count"] == 123456789012345
+    assert safe.metrics["median_salary"] == 1234567890.25
+    assert "test@example.com" not in safe.summary
+
+
+def test_progress_endpoint_reports_missing_thread():
+    assert client.get("/scout/progress/not-a-run").status_code == 404
 
 
 def test_scout_api_pauses_resumes_and_rejects_unknown_thread():
@@ -33,6 +71,32 @@ def test_scout_api_pauses_resumes_and_rejects_unknown_thread():
     assert resumed.json()["brief"]["run_notes"]["answers_given"] == [
         "software", "Austin"
     ]
+
+
+def test_clarification_reprompts_only_unresolved_question_on_same_api_thread():
+    thread = "api-partial-clarification"
+    started = client.post("/scout/run", json={
+        "role": "Engineer", "location": "Texas", "thread_id": thread,
+    })
+    assert started.json()["status"] == "needs_clarification"
+    pending = client.post(f"/scout/run/{thread}/resume", json={
+        "answers": ["Software Developer", "not sure"],
+    })
+    assert pending.json()["status"] == "needs_clarification"
+    assert len(pending.json()["questions"]) == 1
+    completed = client.post(f"/scout/run/{thread}/resume", json={"answers": ["Austin"]})
+    assert completed.json()["status"] == "complete"
+    assert completed.json()["brief"]["run_notes"]["answers_given"] == [
+        "Software Developer", "Austin",
+    ]
+
+
+def test_clear_request_skips_clarification():
+    response = client.post("/scout/run", json={
+        "role": "Software Engineer", "location": "Austin, Texas",
+        "thread_id": "api-clear-hitl",
+    })
+    assert response.json()["status"] == "complete"
 
 
 def test_scout_api_blocks_injection():
@@ -56,6 +120,31 @@ def test_optional_plan_approval_can_edit_location():
     )
     assert approved.status_code == 200
     assert approved.json()["status"] == "complete"
+
+
+def test_plan_json_edits_role_titles_and_location_before_fetch():
+    thread = "api-json-plan-edit"
+    started = client.post("/scout/run", json={
+        "role": "Data Analyst", "location": "London", "thread_id": thread,
+        "approve_plan": True,
+        "postings": [{"title": "Software Engineer", "location": "Austin, Texas",
+                      "url": "https://jobs.example/software"}],
+    })
+    assert started.json()["status"] == "plan_approval"
+    plan = started.json()["plan"]
+    plan["request"]["role"] = "Software Engineer"
+    plan["location"] = "Austin, Texas"
+    plan["titles"] = ["Software Engineer", "Software Developer"]
+    invalid = client.post(f"/scout/run/{thread}/resume", json={
+        "approve": True, "plan_updates": {**plan, "lookback_days": 999},
+    })
+    assert invalid.status_code == 422
+    approved = client.post(f"/scout/run/{thread}/resume", json={
+        "approve": True, "plan_updates": plan,
+    })
+    assert approved.status_code == 200
+    assert approved.json()["brief"]["recommendations"]["suggested_title"] == "Software Engineer"
+    assert approved.json()["brief"]["run_notes"]["postings_analysed"] == 1
 
 
 def test_live_source_failure_is_partial_not_zero_demand(monkeypatch):

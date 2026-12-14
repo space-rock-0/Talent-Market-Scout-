@@ -10,7 +10,7 @@ Open `/scout` or the `test_ambiguous_request_pauses_and_resumes_on_same_thread` 
 
 ## 1:05–1:40 — Tool and evidence
 
-Show `search_job_postings` as a LangChain `@tool` bound to Groq. Explain the one-hit default and persistent local quota cap. Open `samples/clear/brief.json`: 48 London postings, 46 recent, each with a source URL. Explain why pay is absent: Adzuna marked the returned salary figures as predicted.
+Show `search_job_postings` as a LangChain `@tool` bound to Groq. The model chooses title and location variants in the plan; code validates the tool arguments and runs eligible providers concurrently. Explain the local Adzuna quota cap. Open `samples/clear/brief.json`: 51 Bangalore postings, all recent, each with a source URL. Four comparable salary ranges support a provisional pay band.
 
 ## 1:40–2:15 — Analysis and output
 
@@ -18,6 +18,6 @@ Show the `Send` fan-out into 50-posting batches and the structured Groq analysis
 
 ## 2:15–2:40 — Failure modes and trade-offs
 
-Explain the deterministic fallback after malformed Groq output, the one-search default that protects the Adzuna quota, and why job postings indicate demand but cannot establish candidate supply. Mention the SQLite checkpoint/Store and the single-operator token boundary.
+Explain the deterministic fallback recorded after Groq rate limiting, the initial search plus at most two broadened retries, and why job postings indicate demand but cannot establish candidate supply. Mention the SQLite checkpoint/Store and the single-operator token boundary. In the clear sample, no skill reached the recommendation threshold; do not claim an unsupported skill requirement.
 
 Record the screen with the code and sample files visible. Verify the final 2–3 minute link in a signed-out browser before submitting.

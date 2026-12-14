@@ -1,3 +1,4 @@
+import re
 from typing import Any
 from src.tools.base_tool import BaseTool
 
@@ -8,4 +9,8 @@ class SummarizeTool(BaseTool):
 
     async def execute(self, input_data: Any) -> str:
         text = str(input_data)
-        return f"[Summary] {text[:120]}..." if len(text) > 120 else f"[Summary] {text}"
+        if len(text) <= 120:
+            return f"[Summary] {text}"
+        sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+        summary = " ".join(sentences[:3])[:500].strip()
+        return f"[Summary] {summary or text[:120].strip()}"

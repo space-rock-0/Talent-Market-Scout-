@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from src.core.scout_state import MarketBrief
 from src.services.groq_model import groq_model
+from observability.instrumentation import current_metrics, invoke_with_callbacks
 
 
 class BriefNarrative(BaseModel):
@@ -26,9 +27,6 @@ async def synthesize_brief(
         model = groq_model()
         if model is None:
             return draft, "No Groq key configured; deterministic brief used."
-    structured = model.with_structured_output(
-        BriefNarrative, method="json_schema", strict=True
-    )
     metrics = draft.metrics
     safe_facts = {
         "posting_count": metrics.get("posting_count"),
@@ -51,8 +49,17 @@ async def synthesize_brief(
     last_error = "unknown error"
     for _ in range(2):
         try:
-            result = await structured.ainvoke(prompt)
+            structured = model.with_structured_output(BriefNarrative, method="json_schema", strict=True)
+            result = await invoke_with_callbacks(structured, prompt)
             narrative = BriefNarrative.model_validate(result)
+            sentences = re.split(r"(?<=[.!?])\s+", narrative.summary.strip())
+            if not 2 <= len(sentences) <= 3 or any(
+                value.casefold() not in narrative.summary.casefold() for value in (request.role, request.location)
+            ):
+                raise ValueError("Summary must cover the requested role and location in 2–3 sentences")
+            reason_sentences = re.split(r"(?<=[.!?])\s+", narrative.outlook_reason.strip())
+            if "\n" in narrative.outlook_reason or len(reason_sentences) != 1:
+                raise ValueError("Hiring outlook reason must be one line and one sentence")
             count = int(metrics.get("posting_count") or 0)
             if not re.search(rf"\b{count}\b", narrative.summary):
                 raise ValueError("Summary omitted the verified posting count")
@@ -61,14 +68,13 @@ async def synthesize_brief(
                 str(name).casefold() in narrative.summary.casefold() for name, _ in skills[:5]
             ):
                 raise ValueError("Summary emphasized a skill found in too few postings")
-            reason = narrative.outlook_reason
-            if "supply" not in reason.casefold():
-                reason = draft.hiring_outlook.reason
             brief = draft.model_copy(deep=True)
             brief.summary = narrative.summary
-            brief.hiring_outlook.reason = reason
             return MarketBrief.model_validate(brief), None
         except Exception as exc:
             last_error = type(exc).__name__
+            telemetry = current_metrics()
+            if telemetry:
+                telemetry.record_llm_retry()
             continue
     return draft, f"LLM structured output failed twice ({last_error}); deterministic brief used."

@@ -9,6 +9,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 from src.services.groq_model import groq_model
+from observability.instrumentation import invoke_with_callbacks
 
 
 _model_limits = WeakKeyDictionary()
@@ -31,7 +32,8 @@ class BatchJudgment(BaseModel):
 
 
 async def assess_posting_batch(
-    postings: list[dict[str, Any]], role: str, location: str, _depth: int = 0
+    postings: list[dict[str, Any]], role: str, location: str, _depth: int = 0,
+    reviews: list[dict[str, str]] | None = None,
 ) -> tuple[dict[int, list[str]], str | None]:
     """Return per-posting skills. Numerical demand and pay stay deterministic."""
     model = groq_model()
@@ -42,7 +44,12 @@ async def assess_posting_batch(
             "index": index,
             "title": str(item.get("title") or "")[:140],
             "location": str(item.get("location") or "")[:100],
-            "description": str(item.get("description") or "")[:120],
+            "company": str(item.get("company") or "")[:120],
+            "posted_at": item.get("posted_at"),
+            "salary_is_predicted": item.get("salary_is_predicted", False),
+            # Keep enough description for skills that appear after the first
+            # sentence, while bounding every request sent to the model.
+            "description": str(item.get("description") or "")[:600],
             "salary_min": item.get("salary_min"),
             "salary_max": item.get("salary_max"),
             "salary_period": item.get("salary_period"),
@@ -66,8 +73,13 @@ async def assess_posting_batch(
         loop = asyncio.get_running_loop()
         limiter = _model_limits.setdefault(loop, asyncio.Semaphore(2))
         async with limiter:
-            result = BatchJudgment.model_validate(await structured.ainvoke([system, human]))
+            result = BatchJudgment.model_validate(
+                await asyncio.wait_for(invoke_with_callbacks(structured, [system, human]), timeout=25)
+            )
         skills: dict[int, list[str]] = {}
+        if reviews is not None:
+            reviews.append({key: getattr(result, key)[:500] for key in
+                            ("demand_note", "compensation_note", "skills_note")})
         for judgment in result.postings:
             if 0 <= judgment.index < len(postings):
                 evidence = f"{records[judgment.index]['title']} {records[judgment.index]['description']}".casefold()
@@ -77,17 +89,4 @@ async def assess_posting_batch(
                 ]
         return skills, None
     except Exception as exc:
-        if len(postings) > 8 and _depth < 2:
-            midpoint = len(postings) // 2
-            left, left_note = await assess_posting_batch(
-                postings[:midpoint], role, location, _depth + 1
-            )
-            right, right_note = await assess_posting_batch(
-                postings[midpoint:], role, location, _depth + 1
-            )
-            merged = {**left, **{index + midpoint: names for index, names in right.items()}}
-            if not (left_note and "failed" in left_note) and not (
-                right_note and "failed" in right_note
-            ):
-                return merged, "LLM posting analysis used smaller batches after an output failure."
         return {}, f"LLM posting analysis failed ({type(exc).__name__}); deterministic extraction used."

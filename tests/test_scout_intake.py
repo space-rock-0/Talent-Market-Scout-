@@ -21,7 +21,10 @@ def test_intake_preserves_constraints():
     assert result["plan"]["request"]["currency"] == "EUR"
     assert result["plan"]["request"]["seniority"] == "mid"
     assert result["plan"]["request"]["work_mode"] == "hybrid"
-    assert result["plan"]["titles"] == ["Data Analyst"]
+    assert result["plan"]["titles"][0] == "Data Analyst"
+    assert result["plan"]["locations"][0] == "Berlin"
+    assert 1 <= result["plan"]["lookback_days"] <= 90
+    assert result["plan"]["target_postings"] >= 1
 
 
 def test_intake_rejects_blank_role():

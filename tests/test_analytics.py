@@ -4,7 +4,7 @@ from datetime import date
 
 def test_market_metrics_exclude_predicted_salary():
     postings = [
-        {"company": "Acme", "salary_min": 80_000, "salary_max": 100_000},
+        {"company": "Acme", "salary_min": 80_000, "salary_max": 100_000, "salary_currency": "USD"},
         {
             "company": "Beta",
             "salary_min": 200_000,
@@ -49,3 +49,31 @@ def test_currency_is_inferred_when_request_omits_it():
 def test_recent_iso_dates_survive_parallel_batch_serialization():
     result = calculate_market_metrics([{"posted_at": date.today().isoformat()}])
     assert result["recent_posting_count"] == 1
+
+
+def test_skills_are_counted_once_per_posting_and_aliases_are_normalized():
+    result = calculate_market_metrics([
+        {"title": "Analyst", "description": "Postgres PostgreSQL PowerBI"},
+        {"title": "Analyst", "description": "PostgreSQL Power BI"},
+    ])
+    assert ("PostgreSQL", 2) in result["top_skills"]
+    assert ("Power BI", 2) in result["top_skills"]
+def test_salary_review_accepts_source_fragments_and_rejects_invented_amount(monkeypatch):
+    import asyncio
+    from src.services import salary_extraction
+
+    class Model:
+        def with_structured_output(self, *args, **kwargs):
+            return self
+
+    async def review(*args):
+        return {"ranges": [dict(index=i, currency="GBP", lower="70000", upper=high, period="annual")
+                           for i, high in enumerate(["90000", "99999"])]}
+
+    monkeypatch.setattr(salary_extraction, "groq_model", Model)
+    monkeypatch.setattr(salary_extraction, "invoke_with_callbacks", review)
+    rows = [{"salary_text": "GBP annual base salary between 70000 and 90000"} for _ in range(2)]
+    asyncio.run(salary_extraction.recover_salary_fields(rows))
+    assert rows[0]["salary_max"] == 90000
+    assert rows[0]["salary_quote"] == rows[0]["salary_text"]
+    assert "salary_max" not in rows[1]

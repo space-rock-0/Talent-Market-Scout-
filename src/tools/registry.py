@@ -6,6 +6,7 @@ from src.tools.calculator import CalculatorTool
 from src.tools.weather import WeatherTool
 from src.tools.function_tools.summarize_tool import SummarizeTool
 from src.tools.job_postings import JobPostingsTool
+from src.tools.public_job_sources import PublicJobSourcesTool
 
 
 class ToolRegistry:
@@ -19,6 +20,7 @@ class ToolRegistry:
         self.register(WeatherTool())
         self.register(SummarizeTool())
         self.register(JobPostingsTool())
+        self.register(PublicJobSourcesTool())
 
     def register(self, tool: BaseTool) -> None:
         self._tools[tool.name] = tool

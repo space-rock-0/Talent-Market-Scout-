@@ -5,12 +5,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-scout.txt .
+RUN pip install --no-cache-dir -r requirements-scout.txt
 
 COPY . .
 
 EXPOSE 8000
 
-# Matches README quick start: python main.py --mode api
-CMD ["python", "main.py", "--mode", "api"]
+CMD ["python", "-m", "uvicorn", "src.api.routes:app", "--host", "0.0.0.0", "--port", "8000"]
